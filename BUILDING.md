@@ -1,37 +1,45 @@
-## Building the app
+# Сборка OpenStore
 
-### Getting started
-Requirements/Dependencies: 
-- tools: [listed here](https://codeberg.org/mi6e4ka/android-build-ct/src/branch/main/Dockerfile#L9-L26)
-- SDK: `OpenJDK 17`
-- [Android Studio](https://developer.android.com/studio) for app debugging
+## Инструменты
 
-### Building debug release
-Open Android Studio, open project and Sync Gradle. After, in toolbar go to Run and run the app.
-Alternatively, run in terminal from project directory:
-```
-export ANDROID_HOME=/usr/lib/jvm/java-17-openjdk; # here the path to openjdk 17 \
-export ANDROID_SDK_ROOT=$ANDROID_HOME; \
-export JAVA_HOME=$ANDROID_HOME; \
-./gradlew assembleDebug
-```
+- JDK 21; переменная `JAVA_HOME` должна указывать на установленный JDK.
+- Android SDK Platform 37.1 (`platforms;android-37.1`).
+- Android SDK Build Tools 37.0.0.
+- `ANDROID_HOME` или `sdk.dir` в локальном файле `local.properties` должны указывать на Android SDK.
 
-### Building signed release
-Create file named `keystore.properties` in project directory with next values:
-```
-storeFile=<full path to your keystore.jks>
-keyAlias=<your key alias in keystore>
-storePassword=<password for keystore>
-keyPassword=<password for alias>
+Gradle 9.6.1 запускается через wrapper из репозитория. При первой сборке он загрузит необходимые зависимости.
+
+## Подпись release APK
+
+Создайте собственное хранилище ключей и файл `keystore.properties` в корне проекта:
+
+```properties
+storeFile=../signing/openstore-release.jks
+keyAlias=openstore
+storePassword=YOUR_STORE_PASSWORD
+keyPassword=YOUR_KEY_PASSWORD
 ```
 
-After that, run in terminal from project directory:
-```
-export ANDROID_HOME=/usr/lib/jvm/java-17-openjdk; # here the path to openjdk 17 \
-export ANDROID_SDK_ROOT=$ANDROID_HOME; \
-export JAVA_HOME=$ANDROID_HOME; \
-./gradlew assembleRelease
+Относительный `storeFile` отсчитывается от каталога `app`. В этом примере ключ находится в `signing/openstore-release.jks` относительно корня репозитория.
+
+Файл с паролями и хранилища ключей исключены из Git. Сохраните резервную копию ключа: для обновления уже установленной сборки с тем же идентификатором потребуется та же подпись. Без настроенного ключа release APK не будет подписан для установки.
+
+## Сборка и проверки
+
+В PowerShell из корня проекта:
+
+```powershell
+.\gradlew.bat :app:assembleRelease :app:lintRelease :app:testReleaseUnitTest --no-daemon
 ```
 
-Release artifacts will be located in `app/build/outputs/apk/release/` directory.
-If you have no your keystore.jks, you can create it using `keytool` or just follow [this guide](https://developer.android.com/studio/publish/app-signing#generate-key) from Google for Android Studio.
+В Linux или macOS:
+
+```sh
+./gradlew :app:assembleRelease :app:lintRelease :app:testReleaseUnitTest --no-daemon
+```
+
+APK появится в `app/build/outputs/apk/release/app-release.apk`. Перед распространением переименуйте его в `OpenStore-<версия>.apk` и проверьте подпись с помощью `apksigner verify --verbose` из Android Build Tools.
+
+Версия и код версии задаются в `gradle.properties`. При необходимости их можно переопределить параметрами `-PversionName=...` и `-PversionCode=...`.
+
+Unit-тесты выполняются на JVM с Robolectric; это не заменяет проверку системного установщика и управления пультом на физическом устройстве. После изменений интерфейса проверьте телефонный и ТВ-режимы.

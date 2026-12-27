@@ -1,47 +1,45 @@
 # OpenStore
 
-[![API](https://img.shields.io/badge/API-23%2B-flat.svg?style=flat)](https://apilevels.com)
-[![IzzyOnDroid](https://img.shields.io/endpoint?url=https://apt.izzysoft.de/fdroid/api/v1/shield/dev.mi6e4ka.openstore&label=IzzyOnDroid&cacheSeconds=86400)](https://apt.izzysoft.de/fdroid/index/apk/dev.mi6e4ka.openstore)
-![Latest Release](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fcodeberg.org%2Fapi%2Fv1%2Frepos%2Fmi6e4ka%2Fopenstore%2Ftags&query=%24.%5B0%5D.name&label=latest%20release)
+<img src="logo.png" width="96" alt="Иконка OpenStore">
 
----
+Неофициальный клиент RuStore для Android и Android TV.
 
-<img src="./logo.png" width=80 alt="logo"/>
+Это форк [OpenStore от mi6e4ka](https://codeberg.org/mi6e4ka/openstore). Оригинальный проект создал mi6e4ka; спасибо автору за основу приложения. Этот форк развиваю под собственные нужды: меняю интерфейс и добавляю удобные для себя возможности. Его изменения и версии могут отличаться от оригинала.
 
-Open client for popular russian app store (unofficial)
+## Возможности
 
-## Installation
+- Поиск приложений, просмотр описаний, версий, оценок, отзывов и скриншотов.
+- Загрузка и установка приложений, в том числе состоящих из нескольких APK.
+- Проверка обновлений установленных приложений прямо на главном экране.
+- Выбор источников установки, для которых нужно проверять обновления.
+- Исключения для обновлений: приложение можно исключить кнопкой в его карточке и вернуть через карточку или список в настройках.
+- Отдельная анимация установки после завершения загрузки.
+- Android TV: запуск из ТВ-лаунчера, управление пультом и ТВ-каталог без переключателя на телефонный режим.
+- Светлая, тёмная и системная темы; русский и английский языки.
+- Проверка новых версий самого OpenStore при запуске. Источник обновлений — релизы этого репозитория; проверку можно отключить в настройках.
 
-<a href="https://apt.izzysoft.de/fdroid/index/apk/dev.mi6e4ka.openstore">
-    <img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png" alt="Get it on IzzyOnDroid" height="70"/>
-</a>
-<a href="https://codeberg.org/mi6e4ka/openstore/releases/latest">
-    <img alt="Get it on Codeberg" src="https://codeberg.org/Codeberg/GetItOnCodeberg/raw/branch/main/get-it-on-white-on-black.png" height="60">
-</a>
+## Установка
 
-Verification info:
-- Package ID: `dev.mi6e4ka.openstore`
-- SHA-256 hash of signing certificate: `57:F7:EA:8B:41:B7:2E:6E:CF:C5:08:46:AF:ED:12:01:47:1A:8D:37:8E:18:D7:6A:AD:AC:BD:9F:B2:19:DF:98`
+Требуется Android 6.0 или новее (API 23+). Для поиска и загрузки нужен доступ в интернет.
 
-## Features
-- [x] Search apps
-- [x] View apps descriptions, rating and reviews
-- [x] Native app installing
-- [x] Android 6.0+ support!
-- [x] Search and view TV apps
-- [x] Check all apps for updates
+Раздел для публикации APK — [GitHub Releases](https://github.com/sstpnk/OpenStore/releases). Если нужной сборки там нет, приложение можно [собрать из исходников](BUILDING.md). Для установки скачанных приложений Android может потребовать разрешение на установку из этого источника.
 
-## Roadmap
-- [ ] Better TV navigation support
-- [ ] ...maybe more?
+Идентификатор приложения: **`tech.stpnk.openstore`**. Он отличается от идентификатора оригинала (`dev.mi6e4ka.openstore`), поэтому приложения могут быть установлены рядом. Сборка этого форка с новым идентификатором также устанавливается отдельно от ранней сборки форка 2.2.5: её настройки и исключения автоматически не переносятся.
 
-## Screenshots
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/01_main_screen.png" width=250>
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/02_search_screen.png" width=250>
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/03_details_screen.png" width=250>
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/04_review_screen.png" width=250>
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/05_updates_screen.png" width=250> 
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/06_settings_screen.png" width=250>
+## Как пользоваться
 
-## Building the app
-See [here](https://codeberg.org/mi6e4ka/openstore/src/branch/main/BUILDING.md)
+На главном экране сверху находится поиск, ниже — доступные обновления. Кнопка в заголовке повторяет проверку. Счётчик проверяемых приложений и выбор источников находятся в настройках.
+
+Чтобы отключить обновления приложения, откройте его карточку и нажмите кнопку исключения в заголовке. Оно исчезнет из списка обновлений, а обновление через его карточку будет недоступно. Список исключений находится в настройках; оттуда можно открыть карточку или сразу вернуть обновления.
+
+Подсказки об открытии ссылок и уведомлениях показываются в настройках только при необходимости. На ТВ подсказка об уведомлениях скрыта, прогресс загрузки и установки виден в самом приложении.
+
+## Разработка
+
+Приложение написано на Kotlin с интерфейсом Jetpack Compose. Для сборки нужны JDK 21, Android SDK 37.1 и Build Tools 37.0.0. Инструкции по подписи APK, сборке и проверкам находятся в [BUILDING.md](BUILDING.md).
+
+Изменения для этого форка ведутся в [sstpnk/OpenStore](https://github.com/sstpnk/OpenStore). Исходный проект и его развитие доступны в [репозитории mi6e4ka на Codeberg](https://codeberg.org/mi6e4ka/openstore).
+
+## Лицензия
+
+Сохранена лицензия оригинального проекта — [GNU GPL v3](LICENSE.md).
