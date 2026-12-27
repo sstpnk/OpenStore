@@ -57,7 +57,7 @@
     <string name="available_updates">Доступно обновлений: %1$d</string>
     <string name="check_updates_hint">Нажмите для проверки обновлений</string>
     <string name="exclude_google_play">Исключить Google Play</string>
-    <string name="updates_change_settings">Открыть настройки</string>
+
     <string name="updates_app_count">Проверяется приложений: %1$d</string>
     <string name="intent_installer_warning">Установка через intent, перезайдите на страницу после установки</string>
     <string name="intent_installer_split_apk_build">Выполняется сборка .apks файла, установка возможно только кастомным установщиком…</string>
@@ -112,4 +112,17 @@
     <string name="notification_eta">Осталось: %1$s</string>
     <string name="seconds_short">сек</string>
     <string name="notifications_disabled">Включите уведомления для отслеживания загрузок</string>
+    <string name="source_code">Исходный код</string>
+    <string name="app_version">Версия %1$s</string>
+    <string name="no_browser">На устройстве нет приложения для открытия ссылки</string>
+    <string name="screenshot_number">Скриншот %1$d</string>
+    <string name="previous_image">Предыдущий скриншот</string>
+    <string name="next_image">Следующий скриншот</string>
+    <string name="close_gallery">Закрыть просмотр</string>
+    <string name="update_exclusions">Исключения для обновлений</string>
+    <string name="update_exclusions_description">Приложения, для которых отключены обновления</string>
+    <string name="add_update_exclusion">Исключить из обновлений</string>
+    <string name="remove_update_exclusion">Вернуть обновления</string>
+    <string name="no_update_exclusions">Исключений пока нет. Добавляйте приложения кнопкой в заголовке их карточки.</string>
+    <string name="updates_excluded_notice">Обновления отключены. Чтобы вернуть их, нажмите кнопку исключения в заголовке.</string>
 </resources>

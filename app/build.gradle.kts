@@ -25,7 +25,7 @@ val gitCommitShort: String = run {
 }
 
 android {
-    namespace = "dev.mi6e4ka.openstore"
+    namespace = "tech.stpnk.openstore"
     compileSdk = 37
     ndkVersion = "27.3.13750724"
 
@@ -34,7 +34,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "dev.mi6e4ka.openstore"
+        applicationId = "tech.stpnk.openstore"
         minSdk = 23
         targetSdk = 37
         versionCode = (project.findProperty("versionCode") as String?)?.toInt() ?: 1
@@ -92,6 +92,9 @@ android {
         compose = true
         buildConfig = true
     }
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
     lint {
         checkReleaseBuilds = false
 	}
@@ -105,7 +108,16 @@ kotlin {
     }
 }
 
+androidComponents {
+    beforeVariants(selector().withBuildType("release")) {
+        it.hostTests[com.android.build.api.variant.HostTestBuilder.UNIT_TEST_TYPE]?.enable = true
+    }
+}
+
 dependencies {
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.18")
+    testImplementation("org.mockito:mockito-core:5.14.2")
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)

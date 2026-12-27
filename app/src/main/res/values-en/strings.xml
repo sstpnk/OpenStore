@@ -57,7 +57,7 @@
     <string name="available_updates">Available updates: %1$d</string>
     <string name="check_updates_hint">Tap to check for updates</string>
     <string name="exclude_google_play">Exclude Google Play</string>
-    <string name="updates_change_settings">Open settings</string>
+
     <string name="updates_app_count">Applications checked: %1$d</string>
     <string name="intent_installer_warning">Installation via intent, go back to the page after installation</string>
     <string name="intent_installer_split_apk_build">The assembly is in progress .apks file, installation is possible only with a custom installer…</string>
@@ -112,4 +112,17 @@
     <string name="update_available_message">Version %1$s is now available (current: %2$s)</string>
     <string name="update_download">Download</string>
     <string name="update_later">Later</string>
+    <string name="source_code">Source code</string>
+    <string name="app_version">Version %1$s</string>
+    <string name="no_browser">No application can open this link</string>
+    <string name="screenshot_number">Screenshot %1$d</string>
+    <string name="previous_image">Previous screenshot</string>
+    <string name="next_image">Next screenshot</string>
+    <string name="close_gallery">Close viewer</string>
+    <string name="update_exclusions">Update exclusions</string>
+    <string name="update_exclusions_description">Apps with updates disabled</string>
+    <string name="add_update_exclusion">Exclude from updates</string>
+    <string name="remove_update_exclusion">Allow updates</string>
+    <string name="no_update_exclusions">No exclusions yet. Use the button in an app’s toolbar to add one.</string>
+    <string name="updates_excluded_notice">Updates are disabled. Use the exclusion button in the toolbar to allow them again.</string>
 </resources>
